@@ -218,5 +218,20 @@ fbq('track','ViewContent',{content_name:'Vestido Infantil que Vende',content_cat
   play();
 })();
 </script>
+<script>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  if(!params.toString())return;
+  document.querySelectorAll('a[href*="pay.celetus.com"]').forEach(function(a){
+    try{
+      var url=new URL(a.href);
+      params.forEach(function(value,key){
+        if(!url.searchParams.has(key))url.searchParams.set(key,value);
+      });
+      a.href=url.toString();
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
